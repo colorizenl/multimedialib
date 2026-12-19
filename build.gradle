@@ -45,7 +45,7 @@ dependencies {
     implementation "com.github.xpenatan.gdx-teavm:backend-web:1.7.1"
     implementation "com.github.xpenatan.gdx-teavm:gdx-freetype-web:1.7.1"
 
-    implementation "nl.colorize:colorize-java-commons:2026.3.1"
+    implementation "nl.colorize:colorize-java-commons:2026.3.2"
     implementation "com.github.mgsx-dev.gdx-gltf:gltf:2.3.0"
     implementation "org.slf4j:slf4j-jdk14:2.0.17"
     testImplementation "org.junit.jupiter:junit-jupiter:6.1.3"
