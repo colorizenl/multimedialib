@@ -1,6 +1,6 @@
 //-----------------------------------------------------------------------------
 // Colorize MultimediaLib
-// Copyright 2009-2026 Colorize
+// Copyright 2009-2027 Colorize
 // Apache license (http://www.apache.org/licenses/LICENSE-2.0)
 //-----------------------------------------------------------------------------
 
@@ -125,5 +125,14 @@ public class RectTest {
 
         assertEquals("(10, 20, 30, 40)", original.add(Point2D.ORIGIN).toString());
         assertEquals("(20, 40, 30, 40)", original.add(new Point2D(10, 20)).toString());
+    }
+
+    @Test
+    void flipPointsIfNecessary() {
+        Rect normal = Rect.fromPoints(new Point2D(10, 20), new Point2D(30, 40));
+        Rect flipped = Rect.fromPoints(new Point2D(30, 40), new Point2D(10, 20));
+
+        assertEquals("(10, 20, 20, 20)", normal.toString());
+        assertEquals("(10, 20, 20, 20)", flipped.toString());
     }
 }

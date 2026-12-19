@@ -1,6 +1,6 @@
 //-----------------------------------------------------------------------------
 // Colorize MultimediaLib
-// Copyright 2009-2026 Colorize
+// Copyright 2009-2027 Colorize
 // Apache license (http://www.apache.org/licenses/LICENSE-2.0)
 //-----------------------------------------------------------------------------
 
@@ -36,31 +36,28 @@ public class TeaVMTranspilerToolTest {
         tool.resourceDir = RESOURCES_DIR;
         tool.outputDir = outputDir;
         tool.mainClassName = MockApp.class.getName();
+        tool.faviconFile = new File("_development/colorize.png");
+        tool.buildId = "1234";
         tool.run();
 
         List<File> scriptFiles = FileUtils.walkFiles(outputDir,
             f -> f.getName().startsWith("script-") && f.getName().endsWith(".js"));
         String generatedCode = Files.readString(scriptFiles.getFirst().toPath(), UTF_8);
 
+        File htmlFile = new File(outputDir, "index.html");
+        String html = Files.readString(htmlFile.toPath(), UTF_8);
+        String head = html.split("<body>")[0].trim();
+        String manifest = html.split("<div id=\"resource-file-manifest\">")[1].split("</div>")[0];
+        File preloadFile = new File(outputDir, "assets/preload-assets.txt");
+
         String expected = """
-            ncmt_TeaVMTranspilerToolTest$MockApp_main = $args => {
+            ncmt_TeaVMTranspilerToolTest$MockApp_main = var$1 => {
                 let $result;
                 ncmt_TeaVMTranspilerToolTest$MockApp_$callClinit();
             """;
 
         assertEquals(1, scriptFiles.size());
         assertTrue(generatedCode.contains(expected), "Generated code:\n" + generatedCode);
-    }
-
-    @Test
-    void copyFiles(@TempDir File outputDir) {
-        TeaVMTranspilerTool tool = new TeaVMTranspilerTool();
-        tool.projectName = "test";
-        tool.resourceDir = RESOURCES_DIR;
-        tool.outputDir = outputDir;
-        tool.mainClassName = MockApp.class.getName();
-        tool.faviconFile = new File("_development/colorize.png");
-        tool.run();
 
         assertTrue(new File(outputDir, "multimedialib.js").exists());
         assertTrue(new File(outputDir, "assets").exists());
@@ -70,23 +67,8 @@ public class TeaVMTranspilerToolTest {
         assertTrue(new File(outputDir, "assets/browser/assets/multimedialib.css").exists());
         assertTrue(new File(outputDir, "assets/browser/assets/favicon.png").exists());
         assertTrue(new File(outputDir, "assets/browser/assets/apple-favicon.png").exists());
-    }
 
-    @Test
-    void generateHTML(@TempDir File outputDir) throws IOException {
-        TeaVMTranspilerTool tool = new TeaVMTranspilerTool();
-        tool.projectName = "test";
-        tool.resourceDir = RESOURCES_DIR;
-        tool.outputDir = outputDir;
-        tool.mainClassName = MockApp.class.getName();
-        tool.buildId = "1234";
-        tool.run();
-
-        File htmlFile = new File(outputDir, "index.html");
-        String html = Files.readString(htmlFile.toPath(), UTF_8);
-        String head = html.split("<body>")[0].trim();
-
-        String expected = """
+        String expectedHTML = """
             <!DOCTYPE html>
             <html lang="en-US">
                 <head>
@@ -109,24 +91,9 @@ public class TeaVMTranspilerToolTest {
                     <script src="script-1234.js"></script>
                 </head>""";
 
-        assertEquals(expected.replaceAll("  +", ""), head.replaceAll("  +", ""));
-    }
+        assertEquals(expectedHTML.replaceAll("  +", ""), head.replaceAll("  +", ""));
 
-    @Test
-    void generateManifest(@TempDir File outputDir) throws IOException {
-        TeaVMTranspilerTool tool = new TeaVMTranspilerTool();
-        tool.projectName = "test";
-        tool.resourceDir = RESOURCES_DIR;
-        tool.outputDir = outputDir;
-        tool.mainClassName = MockApp.class.getName();
-        tool.buildId = "1234";
-        tool.run();
-
-        File htmlFile = new File(outputDir, "index.html");
-        String html = Files.readString(htmlFile.toPath(), UTF_8);
-        String manifest = html.split("<div id=\"resource-file-manifest\">")[1].split("</div>")[0];
-
-        String expected = """
+        String expectedManifest = """
             OpenSans-Regular.ttf
             browser/assets/apple-favicon.png
             browser/assets/favicon.png
@@ -180,22 +147,9 @@ public class TeaVMTranspilerToolTest {
             net/mgsx/gltf/shaders/skybox.vs.glsl
             startup-logo.png""";
 
-        assertEquals(expected, manifest);
-    }
+        assertEquals(expectedManifest, manifest);
 
-    @Test
-    void generateGdxPreloadFile(@TempDir File outputDir) throws IOException {
-        TeaVMTranspilerTool tool = new TeaVMTranspilerTool();
-        tool.projectName = "test";
-        tool.resourceDir = RESOURCES_DIR;
-        tool.outputDir = outputDir;
-        tool.mainClassName = MockApp.class.getName();
-        tool.buildId = "1234";
-        tool.run();
-
-        File preloadFile = new File(outputDir, "assets/preload-assets.txt");
-
-        String expected = """
+        String expectedPreloadFile = """
             i:b:OpenSans-Regular.ttf:217360:1
             i:b:browser/assets/apple-favicon.png:11392:1
             i:b:browser/assets/favicon.png:1031:1
@@ -249,7 +203,7 @@ public class TeaVMTranspilerToolTest {
             """;
 
         assertTrue(preloadFile.exists());
-        assertEquals(expected.trim(), Files.readString(preloadFile.toPath(), UTF_8).trim());
+        assertEquals(expectedPreloadFile.trim(), Files.readString(preloadFile.toPath(), UTF_8).trim());
     }
 
     @Test
@@ -305,21 +259,6 @@ public class TeaVMTranspilerToolTest {
 
         assertTrue(generatedHTML.contains("<meta name=\"first\" content=\"value\" />"));
         assertTrue(generatedHTML.contains("<meta name=\"second\" content=\"other value\" />"));
-    }
-
-    @Test
-    void insertBuildId(@TempDir File resourcesDir, @TempDir File outputDir) throws IOException {
-        TeaVMTranspilerTool tool = new TeaVMTranspilerTool();
-        tool.projectName = "test";
-        tool.resourceDir = resourcesDir;
-        tool.outputDir = outputDir;
-        tool.mainClassName = MockApp.class.getName();
-        tool.buildId = "1234";
-        tool.run();
-
-        String generatedHTML = Files.readString(new File(outputDir, "index.html").toPath(), UTF_8);
-
-        assertTrue(generatedHTML.contains("<meta name=\"build-id\" content=\"1234\" />"));
     }
 
     /**

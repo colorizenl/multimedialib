@@ -1,6 +1,6 @@
 //-----------------------------------------------------------------------------
 // Colorize MultimediaLib
-// Copyright 2009-2026 Colorize
+// Copyright 2009-2027 Colorize
 // Apache license (http://www.apache.org/licenses/LICENSE-2.0)
 //-----------------------------------------------------------------------------
 
@@ -61,7 +61,7 @@ public class FluentActor implements Actor {
         };
 
         withFrameHandler(frameHandler);
-        withCompletionCheck(() -> timeline.isCompleted() && !timeline.isLoop());
+        withCompletionCheck(timeline::isCompleted);
         return this;
     }
 

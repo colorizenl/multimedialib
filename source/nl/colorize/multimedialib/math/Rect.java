@@ -1,6 +1,6 @@
 //-----------------------------------------------------------------------------
 // Colorize MultimediaLib
-// Copyright 2009-2026 Colorize
+// Copyright 2009-2027 Colorize
 // Apache license (http://www.apache.org/licenses/LICENSE-2.0)
 //-----------------------------------------------------------------------------
 
@@ -159,11 +159,27 @@ public record Rect(double x, double y, double width, double height) implements S
     }
 
     /**
-     * Factory method that creates a rectangle based on the points (x0, y0)
-     * and (x1, y1).
+     * Factory method that creates a rectangle based on two points describing
+     * its top-left and bottom-right corners. The points are automatically
+     * flipped if necessary, to avoid creating a rectangle with a negative
+     * width or height.
+     */
+    public static Rect fromPoints(Point2D p0, Point2D p1) {
+        return fromPoints(p0.x(), p0.y(), p1.x(), p1.y());
+    }
+
+    /**
+     * Factory method that creates a rectangle based on two points describing
+     * its top-left and bottom-right corners. The points are automatically
+     * flipped if necessary, to avoid creating a rectangle with a negative
+     * width or height.
      */
     public static Rect fromPoints(double x0, double y0, double x1, double y1) {
-        return new Rect(x0, y0, x1 - x0, y1 - y0);
+        double left = Math.min(x0, x1);
+        double top = Math.min(y0, y1);
+        double width = Math.abs(x1 - x0);
+        double height = Math.abs(y1 - y0);
+        return new Rect(left, top, width, height);
     }
 
     /**

@@ -1,6 +1,6 @@
 //-----------------------------------------------------------------------------
 // Colorize MultimediaLib
-// Copyright 2009-2026 Colorize
+// Copyright 2009-2027 Colorize
 // Apache license (http://www.apache.org/licenses/LICENSE-2.0)
 //-----------------------------------------------------------------------------
 
@@ -37,6 +37,7 @@ public class Animation {
     private Animation(List<Frame> frames, boolean loop) {
         this.frames = new ArrayList<>(frames);
         this.loop = loop;
+        this.duration = recalculateDuration();
     }
 
     /**
@@ -53,7 +54,11 @@ public class Animation {
             .map(frameImage -> new Frame(frameImage.left(), frameImage.right()))
             .toList();
         this.loop = loop;
-        this.duration = frames.stream()
+        this.duration = recalculateDuration();
+    }
+
+    private double recalculateDuration() {
+        return frames.stream()
             .mapToDouble(Frame::frameTime)
             .sum();
     }
@@ -79,11 +84,6 @@ public class Animation {
      */
     public Animation(List<Image> frameImages, double frameTime, boolean loop) {
         this(TupleList.combine(frameImages, Collections.nCopies(frameImages.size(), frameTime)), loop);
-    }
-
-    public Animation(boolean loop) {
-        this.frames = new ArrayList<>();
-        this.loop = loop;
     }
 
     public Animation(Image frame) {

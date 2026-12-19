@@ -2,14 +2,14 @@ plugins {
     id "io.freefair.lombok" version "9.8.3"
     id "com.vanniktech.maven.publish" version "0.37.0"
     id "io.github.ben-manes.versions" version "0.67.0"
-    id "com.github.spotbugs" version "6.5.13"
+    id "com.github.spotbugs" version "6.5.15"
 }
 
 apply plugin: "java-library"
 apply plugin: "jacoco"
 
 group = "nl.colorize"
-version = "2026.7"
+version = "2027.1"
 compileJava.options.encoding = "UTF-8"
 
 java {
@@ -37,13 +37,13 @@ dependencies {
         exclude group: "org.lwjgl.lwjgl"
     }
     
-    implementation "org.teavm:teavm-jso:0.16.0"
-    implementation "org.teavm:teavm-jso-apis:0.16.0"
-    implementation "org.teavm:teavm-classlib:0.16.0"
-    implementation "org.teavm:teavm-tooling:0.16.0"
+    implementation "org.teavm:teavm-jso:0.17.1"
+    implementation "org.teavm:teavm-jso-apis:0.17.1"
+    implementation "org.teavm:teavm-classlib:0.17.1"
+    implementation "org.teavm:teavm-tooling:0.17.1"
 
-    implementation "com.github.xpenatan.gdx-teavm:backend-web:1.6.2"
-    implementation "com.github.xpenatan.gdx-teavm:gdx-freetype-web:1.6.2"
+    implementation "com.github.xpenatan.gdx-teavm:backend-web:1.7.1"
+    implementation "com.github.xpenatan.gdx-teavm:gdx-freetype-web:1.7.1"
 
     implementation "nl.colorize:colorize-java-commons:2026.3.1"
     implementation "com.github.mgsx-dev.gdx-gltf:gltf:2.3.0"

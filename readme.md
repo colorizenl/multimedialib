@@ -37,7 +37,7 @@ to the dependencies section in `pom.xml`:
 <dependency>
     <groupId>nl.colorize</groupId>
     <artifactId>multimedialib</artifactId>
-    <version>2026.7</version>
+    <version>2027.1</version>
 </dependency>
 ```
     
@@ -45,7 +45,7 @@ The library can also be used in Gradle projects:
 
 ```groovy
 dependencies {
-    implementation "nl.colorize:multimedialib:2026.7"
+    implementation "nl.colorize:multimedialib:2027.1"
 }
 ```
     
@@ -276,7 +276,7 @@ so you may want to consider introducing similar tests for your application code.
 License
 -------
 
-Copyright 2009-2026 Colorize
+Copyright 2009-2027 Colorize
 
 > Licensed under the Apache License, Version 2.0 (the "License");
 > you may not use this file except in compliance with the License.
